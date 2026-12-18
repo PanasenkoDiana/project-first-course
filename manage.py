@@ -1,4 +1,4 @@
-from modules.start import start_game
+from modules import open_menu
 # __name__ - Переменная которая сохраняет имя файла в котором она написана
 if __name__ == "__main__":
-    start_game()
+    open_menu()

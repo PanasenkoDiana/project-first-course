@@ -13,7 +13,7 @@ class Item(Sprite):
             elif 'battery' in self.name and main_hero.count_battery < 5:
                 main_hero.count_battery += 1 
                 main_hero.battery.image = main_hero.battery.list_animation[main_hero.count_battery]
-            elif "heart" in self.name and main_hero.count_heart < 3:
+            elif "heart" in self.name and main_hero.count_heart < main_hero.max_heart:
                 main_hero.count_heart += 1 
 item_list = [
     Item(425, 625, 25, 25, "heart.png"),

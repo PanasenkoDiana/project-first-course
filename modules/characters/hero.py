@@ -3,7 +3,7 @@ from ..settings import *
 from .character import *
 
 class Hero(Character):
-    def __init__(self, x, y, height, width, name, speed):
+    def __init__(self, x, y, height, width, name, speed, heart = 3):
         Character.__init__(self, x, y, height, width, name, speed)
         self.list_run = self.create_animations_list("hero/run", 6)
         self.list_run_left = self.create_animations_list("hero/run", 6, True)
@@ -19,7 +19,8 @@ class Hero(Character):
         self.list_shooting_run = self.create_animations_list('hero/shooting_run', 6)
         self.list_shooting_run_left = self.create_animations_list('hero/shooting_run', 6, True)
 
-        self.count_heart = 3
+        self.count_heart = heart
+        self.max_heart = heart
         self.image_heart = Sprite(0, 25, 50, 50, 'heart.png')
         self.empty_image_heart = Sprite(0, 25, 50, 50, 'empty_heart.png')
 
@@ -50,7 +51,7 @@ class Hero(Character):
                 self.play_animation(10, 19, self.list_climb)
     
     def show_stats(self):
-        for count in range(3):
+        for count in range(self.max_heart):
             if count < self.count_heart:
                 screen.blit(self.image_heart.image, (50 * (count + 2), 25))
             else:

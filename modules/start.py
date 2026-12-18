@@ -10,7 +10,16 @@ from .items import *
 lose_text = font.render('Вы проиграли', True, 'red')
 win_text = font.render('Вы выиграли', True, 'yellow')
 
-def start_game():
+def start_game(difficulty):
+    if difficulty == "easy":
+        main_hero.max_heart = 5
+    elif difficulty == "normal":
+        main_hero.max_heart = 3
+    elif difficulty == "hard":
+        main_hero.max_heart = 1
+
+    main_hero.count_heart = main_hero.max_heart
+    
     run = True
     win = False
     # pygame.time.Clock - позволяет создать объект для колличества кадров
